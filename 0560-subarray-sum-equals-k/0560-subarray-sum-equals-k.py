@@ -8,10 +8,10 @@ class Solution:
             val = nums[i]
             currentSum += val
             diff = currentSum - k
+
             if diff in hashMap:
                 count += hashMap[diff]
-            else:
-                count += 0
+    
             if currentSum in hashMap:
                 hashMap[currentSum] = 1 + hashMap[currentSum]
             else:
