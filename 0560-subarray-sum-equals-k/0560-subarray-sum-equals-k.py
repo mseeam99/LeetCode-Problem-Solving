@@ -3,7 +3,6 @@ class Solution:
         
         hashMap = {}
         hashMap[0] = 1
-
         currentSum = 0
         count = 0
 
@@ -13,21 +12,12 @@ class Solution:
 
             if diff in hashMap:
                 count += hashMap[diff] 
-                
             else:
                 count += 0
                 
-        
-        
             if currentSum in hashMap:
                 hashMap[currentSum] += 1
             else:
                 hashMap[currentSum] = 1
             
-
-
-
-
-
-
         return count
