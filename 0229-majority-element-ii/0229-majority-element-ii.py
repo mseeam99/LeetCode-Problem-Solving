@@ -18,7 +18,6 @@ class Solution:
             elif nums[i] != previousOne and nums[i] != previousTwo:
                 oneCount -= 1
                 twoCount -= 1
-           
                 
         oneCount = 0
         twoCount = 0
