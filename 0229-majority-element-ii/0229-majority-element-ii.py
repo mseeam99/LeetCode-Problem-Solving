@@ -15,9 +15,11 @@ class Solution:
             elif twoCount == 0:
                 previousTwo = nums[i]
                 twoCount = 1
-            else:
+            elif nums[i] != previousOne and nums[i] != previousTwo:
                 oneCount -= 1
                 twoCount -= 1
+           
+                
         oneCount = 0
         twoCount = 0
         for i in range(len(nums)):
