@@ -1,43 +1,50 @@
 class Solution:
-    def majorityElement(self, nums: list[int], k: int = 3) -> list[int]:
+    def majorityElement(self, nums: list[int]) -> list[int]:
 
-        k = 3
+        previousValueOne = None
+        previousValueTwo = None
+        
+        countOne = 0
+        countTwo = 0
 
-        candidates = {}
-
-        # Phase 1: Find potential majority elements
         for i in range(len(nums)):
 
-            # If current number is already a candidate
-            if nums[i] in candidates:
-                candidates[nums[i]] += 1
+            if nums[i] == previousValueOne:
+                countOne += 1
 
-            # If we have an empty candidate slot
-            elif len(candidates) < k - 1:
-                candidates[nums[i]] = 1
+            elif nums[i] == previousValueTwo:
+                countTwo += 1
 
-            # Otherwise decrement all counters
+            elif countOne == 0:
+                previousValueOne = nums[i]
+                countOne = 1
+
+            elif countTwo == 0:
+                previousValueTwo = nums[i]
+                countTwo = 1
+
             else:
-                for key in list(candidates):
-                    candidates[key] -= 1
+                countOne -= 1
+                countTwo -= 1
 
-                    if candidates[key] == 0:
-                        del candidates[key]
+        # Verify actual frequencies
+        countOne = 0
+        countTwo = 0
 
-        # Phase 2: Reset counters
-        for key in candidates:
-            candidates[key] = 0
-
-        # Count actual frequencies
         for i in range(len(nums)):
-            if nums[i] in candidates:
-                candidates[nums[i]] += 1
 
-        # Phase 3: Verify majority elements
+            if nums[i] == previousValueOne:
+                countOne += 1
+
+            elif nums[i] == previousValueTwo:
+                countTwo += 1
+
         result = []
 
-        for key in candidates:
-            if candidates[key] > len(nums) // k:
-                result.append(key)
+        if countOne > len(nums) // 3:
+            result.append(previousValueOne)
+
+        if countTwo > len(nums) // 3:
+            result.append(previousValueTwo)
 
         return result
