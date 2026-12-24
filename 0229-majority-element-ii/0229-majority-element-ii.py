@@ -1,42 +1,43 @@
 class Solution:
-    def majorityElement(self, nums: list[int]) -> list[int]:
+    def majorityElement(self, nums: list[int], k: int = 3) -> list[int]:
+
         k = 3
-        n = len(nums)
+
         candidates = {}
 
-        # Phase 1: Find potential candidates
-        for num in nums:
+        # Phase 1: Find potential majority elements
+        for i in range(len(nums)):
 
-            # Case 1: Already a candidate
-            if num in candidates:
-                candidates[num] += 1
+            # If current number is already a candidate
+            if nums[i] in candidates:
+                candidates[nums[i]] += 1
 
-            # Case 2: Empty candidate slot available
+            # If we have an empty candidate slot
             elif len(candidates) < k - 1:
-                candidates[num] = 1
+                candidates[nums[i]] = 1
 
-            # Case 3: Cancel out k distinct elements
+            # Otherwise decrement all counters
             else:
-                for key in list(candidates.keys()):
+                for key in list(candidates):
                     candidates[key] -= 1
 
                     if candidates[key] == 0:
                         del candidates[key]
 
-        # Phase 2: Reset candidate counts
+        # Phase 2: Reset counters
         for key in candidates:
             candidates[key] = 0
 
         # Count actual frequencies
-        for num in nums:
-            if num in candidates:
-                candidates[num] += 1
+        for i in range(len(nums)):
+            if nums[i] in candidates:
+                candidates[nums[i]] += 1
 
-        # Verify candidates
+        # Phase 3: Verify majority elements
         result = []
 
         for key in candidates:
-            if candidates[key] > n // k:
+            if candidates[key] > len(nums) // k:
                 result.append(key)
 
         return result
