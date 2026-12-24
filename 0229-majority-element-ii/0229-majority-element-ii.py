@@ -1,50 +1,38 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> list[int]:
-
-        previousValueOne = None
-        previousValueTwo = None
-        
-        countOne = 0
-        countTwo = 0
-
+        previousOne = None
+        previousTwo = None
+        oneCount = 0
+        twoCount = 0
         for i in range(len(nums)):
-
-            if nums[i] == previousValueOne:
-                countOne += 1
-
-            elif nums[i] == previousValueTwo:
-                countTwo += 1
-
-            elif countOne == 0:
-                previousValueOne = nums[i]
-                countOne = 1
-
-            elif countTwo == 0:
-                previousValueTwo = nums[i]
-                countTwo = 1
-
+            if nums[i] == previousOne:
+                oneCount += 1
+            elif nums[i] == previousTwo:
+                twoCount += 1
+            elif oneCount == 0:
+                previousOne = nums[i]
+                oneCount = 1
+            elif twoCount == 0:
+                previousTwo = nums[i]
+                twoCount = 1
             else:
-                countOne -= 1
-                countTwo -= 1
-
-        # Verify actual frequencies
-        countOne = 0
-        countTwo = 0
-
+                oneCount -= 1
+                twoCount -= 1
+        oneCount = 0
+        twoCount = 0
         for i in range(len(nums)):
+            if nums[i] == previousOne:
+                oneCount += 1
+            elif nums[i] == previousTwo:
+                twoCount += 1
+        res = []
+        if oneCount > len(nums)//3:
+            res.append(previousOne)
+        if twoCount > len(nums)//3:
+            res.append(previousTwo)
+        return res
 
-            if nums[i] == previousValueOne:
-                countOne += 1
+        
+        
 
-            elif nums[i] == previousValueTwo:
-                countTwo += 1
-
-        result = []
-
-        if countOne > len(nums) // 3:
-            result.append(previousValueOne)
-
-        if countTwo > len(nums) // 3:
-            result.append(previousValueTwo)
-
-        return result
+        
