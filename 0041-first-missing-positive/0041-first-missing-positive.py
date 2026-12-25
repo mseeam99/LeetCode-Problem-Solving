@@ -4,7 +4,7 @@ class Solution:
         while index < len(nums):
             correct = nums[index]-1
             if 1 <= nums[index] <= len(nums) and nums[index] != nums[correct]:
-                nums[index],nums[correct] = nums[correct] ,nums[index] 
+                nums[index],nums[correct] = nums[correct],nums[index] 
             else:
                 index += 1
         for i in range(len(nums)):
