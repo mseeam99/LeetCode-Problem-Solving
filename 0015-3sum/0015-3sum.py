@@ -9,6 +9,7 @@ class Solution:
         answers = []
 
         for i in range(len(nums)):
+            
             if i > 0 and nums[i] == nums[i - 1]:
                 continue
 
