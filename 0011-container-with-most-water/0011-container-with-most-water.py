@@ -1,19 +1,22 @@
 class Solution:
     def maxArea(self, height: List[int]) -> int:
-        leftPointer = 0
-        rightPointer = len(height) - 1
-        answer = []
-        while leftPointer < rightPointer:
-            distance = rightPointer - leftPointer
-            tempMinValue = min(height[leftPointer],height[rightPointer])
-            tempValue = tempMinValue * distance
-            answer.append(tempValue)
-            if height[leftPointer] < height[rightPointer]:
-                leftPointer+=1
-            elif height[leftPointer] >= height[rightPointer]:
-                rightPointer-=1
-        return max(answer)
 
+        maxArea = 0
 
+        left = 0
+        right = len(height)-1
 
+        while left <= right:
 
+            lowestBar = min(height[left],height[right])
+            width = right - left
+            areaCaptured = lowestBar * width
+            maxArea = max(maxArea,areaCaptured)
+
+            if height[left] <= height[right]:
+                left += 1
+
+            elif height[left] > height[right]:
+                right -= 1
+
+        return maxArea
