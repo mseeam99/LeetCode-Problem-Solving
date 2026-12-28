@@ -14,7 +14,7 @@ class Solution:
             nums[leftPointer], nums[rightPointer] = nums[rightPointer], nums[leftPointer]
             leftPointer += 1
             rightPointer -= 1
-
+        
         # Reverse the first k elements
         leftPointer = 0
         rightPointer = k - 1
@@ -26,7 +26,6 @@ class Solution:
         # Reverse the remaining elements
         leftPointer = k
         rightPointer = len(nums) - 1
-
         while leftPointer < rightPointer:
             nums[leftPointer], nums[rightPointer] = nums[rightPointer], nums[leftPointer]
             leftPointer += 1
