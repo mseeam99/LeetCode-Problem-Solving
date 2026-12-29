@@ -1,26 +1,52 @@
 class Solution:
-    def trap(self, height: List[int]) -> int:
+    def trap(self, height):
 
-        leftPointer  = 0
-        rightPointer = len(height) - 1
+        leftPointer = 0
+        rightPointer = len(height)-1
 
-        leftValue  = height[leftPointer]
-        rightValue = height[rightPointer]
+        leftMax = 0
+        rightMax = 0
 
-        water_trapped = 0
+        areaTrapped = 0
+
+        for i in range(len(height)):
+            if height[i] != 0:
+                leftPointer = i
+                leftMax = height[i]
+                break
         
-        while leftPointer < rightPointer:
-            if leftValue < rightValue:
+        for i in range(len(height)-1,-1,-1):
+            if height[i] != 0:
+                rightPointer = i
+                rightMax = height[i]
+                break
+
+        while leftPointer <= rightPointer:
+            leftMax = max(leftMax, height[leftPointer])
+            rightMax = max(rightMax, height[rightPointer])
+
+
+            if height[leftPointer] <= height[rightPointer]:
+                
+
+                currentCaptured = min(leftMax,rightMax)-height[leftPointer]
+                
+                if currentCaptured > 0:
+                    areaTrapped += currentCaptured
+
                 leftPointer += 1
-                leftValue = max(leftValue, height[leftPointer])
-                water_trapped += max(0, leftValue - height[leftPointer])
-            else:
-                rightPointer -= 1
-                rightValue = max(rightValue, height[rightPointer])
-                water_trapped += max(0, rightValue - height[rightPointer])
-        
-        return water_trapped
+                
 
+            elif height[leftPointer] > height[rightPointer]:
+                
+                currentCaptured = min(leftMax,rightMax)-height[rightPointer]
+                if currentCaptured > 0:
+                    areaTrapped += currentCaptured
+
+                
+                rightPointer -= 1
+
+        return areaTrapped
 
 
 
