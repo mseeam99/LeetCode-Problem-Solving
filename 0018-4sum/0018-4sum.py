@@ -1,25 +1,33 @@
 class Solution:
-    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:
+    def fourSum(self, nums: list[int], target: int) -> list[list[int]]:
+
         nums.sort()
-        mySet = set()
+        hashMap = defaultdict(list)
+        for i in range(len(nums)):
+            hashMap[nums[i]].append(i)
+    
+        answer = []
+        visitedQuad = set()
+
         for i in range(len(nums)):
             for j in range(i+1,len(nums)):
-                leftPointer  = j + 1
-                rightPointer = len(nums) - 1
-                while leftPointer < rightPointer:
-                    value = nums[i]+nums[j]+nums[leftPointer]+nums[rightPointer]
-                    if value == target:
-                        tempList = (nums[i],nums[j],nums[leftPointer],nums[rightPointer])
-                        mySet.add((tempList))
-                        leftPointer+=1
-                        rightPointer-=1
-                    elif value < target:
-                        leftPointer+=1
-                    elif value > target:
-                        rightPointer-=1
-        sorted(mySet)
-        return list(mySet)
+                for k in range(j+1,len(nums)):
 
-        
+                    currentSum = nums[i] + nums[j] + nums[k]
+                    diff = target - currentSum
 
-        
+                    if diff in hashMap:
+
+                        getArray = hashMap[diff]
+
+                        if getArray[-1] > k:        
+                            quadArray = (nums[i], nums[j], nums[k], diff)
+                            if quadArray not in visitedQuad:
+                                visitedQuad.add(quadArray)
+                                
+                                answer.append(list(quadArray))
+                                    
+                            
+
+        return answer
+    
