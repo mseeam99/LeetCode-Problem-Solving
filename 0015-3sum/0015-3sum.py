@@ -1,6 +1,5 @@
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
-        
         nums.sort()
         hashMap = defaultdict(list)
         for i in range(len(nums)):
@@ -15,7 +14,5 @@ class Solution:
                 if arrayOfIndices and arrayOfIndices[-1] > j:
                     if (nums[i], nums[j], diffNeed) not in visitedTriplet:
                         visitedTriplet.add((nums[i], nums[j], diffNeed))
-
                         answers.append([nums[i], nums[j], diffNeed])
-
         return answers
