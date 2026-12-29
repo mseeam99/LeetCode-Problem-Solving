@@ -6,8 +6,6 @@ class Solution:
 
         people.sort()
 
-        print(people)
-
         leftPointer = 0
         rightPointer = len(people)-1
         totalBoatNeeded = 0
@@ -35,5 +33,5 @@ class Solution:
             elif people[leftPointer] + people[rightPointer] > limit:
                 totalBoatNeeded += 1
                 rightPointer -= 1
-
+                
         return totalBoatNeeded
