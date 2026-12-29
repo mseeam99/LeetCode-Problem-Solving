@@ -22,34 +22,20 @@ class Solution:
                 break
 
         while leftPointer <= rightPointer:
+
             leftMax = max(leftMax, height[leftPointer])
             rightMax = max(rightMax, height[rightPointer])
 
-
             if height[leftPointer] <= height[rightPointer]:
-                
-
                 currentCaptured = min(leftMax,rightMax)-height[leftPointer]
-                
                 if currentCaptured > 0:
                     areaTrapped += currentCaptured
-
                 leftPointer += 1
-                
-
-            elif height[leftPointer] > height[rightPointer]:
-                
+        
+            elif height[leftPointer] > height[rightPointer]:        
                 currentCaptured = min(leftMax,rightMax)-height[rightPointer]
                 if currentCaptured > 0:
                     areaTrapped += currentCaptured
-
-                
                 rightPointer -= 1
 
         return areaTrapped
-
-
-
-
-
-
