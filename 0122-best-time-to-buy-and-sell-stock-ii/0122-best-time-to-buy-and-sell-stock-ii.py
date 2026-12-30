@@ -1,22 +1,30 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         memo = {}
-        def recursion(index,alreadyBoughtOne):
+        def recursion(index,canBuy):
+            nonlocal prices
             if index >= len(prices):
                 return 0
-            if (index,alreadyBoughtOne) in memo:
-                return memo[(index,alreadyBoughtOne)]
-            buy,sell,skip = 0,0,0
-            if alreadyBoughtOne == False:
-                buy  = recursion(index+1,True) - prices[index]
-                skip = recursion(index+1,False)
-                memo[(index,alreadyBoughtOne)] = max(buy,skip)
-            elif alreadyBoughtOne == True:
-                sell = recursion(index+1,False) + prices[index]
+            if (index,canBuy) in memo:
+                return memo[(index,canBuy)]
+
+            buy = float("-inf")
+            sell = float("-inf")
+            skip = float("-inf")
+
+            if canBuy == True:      
+                buy = recursion(index+1,False) - prices[index]
                 skip = recursion(index+1,True)
-                memo[(index,alreadyBoughtOne)] = max(sell,skip)
-            return memo[(index,alreadyBoughtOne)]
-        return recursion(0,False)
+                memo[(index,canBuy)] = max(buy, skip)
+                
+            elif canBuy == False:   
+                sell = recursion(index+1,True) + prices[index]
+                skip = recursion(index+1,False) 
+                memo[(index,canBuy)] = max(sell, skip)
+                
+            return max(buy, sell, skip)
+            
+        return recursion(0,True)
 
             
             
