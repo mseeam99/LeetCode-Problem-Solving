@@ -1,27 +1,26 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
 
-        hashMap = {}
+        mySet = set()
 
-        maxLength = 0
         leftPointer = 0
         rightPointer = 0
 
+        maxLength = 0
+
         while rightPointer <= len(s)-1:
+            if s[rightPointer] not in mySet:
+                mySet.add(s[rightPointer])
+                rightPointer += 1
+                maxLength = max(maxLength,rightPointer-leftPointer)
+            else:
+                while s[rightPointer]  in mySet:
+                    mySet.remove(s[leftPointer])
+                    leftPointer += 1
 
-            if s[rightPointer] not in hashMap: 
-                hashMap[s[rightPointer]] = 1 
-            else: 
-                hashMap[s[rightPointer]] += 1 
+        return maxLength
             
-            while hashMap[s[rightPointer]] > 1:
-                hashMap[s[leftPointer]] -= 1
-                if hashMap[s[leftPointer]] == 0:
-                    del hashMap[s[leftPointer]]
-                leftPointer += 1
-            
-            maxLength = max(maxLength,rightPointer-leftPointer+1)
-            rightPointer +=1 
 
 
-        return maxLength 
+
+
