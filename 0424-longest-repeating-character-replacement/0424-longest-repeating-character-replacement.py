@@ -1,11 +1,9 @@
 class Solution:
     def characterReplacement(self, s: str, k: int) -> int:
-            
         maxLength = 0
         leftPointer = 0
         rightPointer = 0
         hashMapFreq = {}
-
         while rightPointer <= len(s)-1:
             if s[rightPointer] in hashMapFreq:
                 hashMapFreq[s[rightPointer]] += 1
