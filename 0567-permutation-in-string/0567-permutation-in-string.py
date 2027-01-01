@@ -12,7 +12,8 @@ class Solution:
             rightPointer += 1
             if rightPointer <= len(s2)-1:
                 dynamicHashMapS2[s2[rightPointer]] += 1
-            dynamicHashMapS2[s2[leftPointer]] -= 1
+            if leftPointer <= len(s2)-1:
+                dynamicHashMapS2[s2[leftPointer]] -= 1
 
             leftPointer += 1
 
