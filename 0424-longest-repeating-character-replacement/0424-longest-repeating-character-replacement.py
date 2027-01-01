@@ -19,22 +19,4 @@ class Solution:
                     leftPointer += 1
             maxLength = max(maxLength,rightPointer-leftPointer+1)
             rightPointer += 1
-
         return maxLength
-        
-
-             
-
-            
-
-
-
-      
-
-
-
-
-
-        return maxLength
-
-
