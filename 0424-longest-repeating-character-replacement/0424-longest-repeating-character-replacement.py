@@ -17,8 +17,7 @@ class Solution:
                 if leftPointer <= len(s)-1 and s[leftPointer] in hashMapFreq:
                     hashMapFreq[s[leftPointer]]-=1
                     leftPointer += 1
-
-            maxLength =  rightPointer-leftPointer+1
+            maxLength = max(maxLength,rightPointer-leftPointer+1)
             rightPointer += 1
 
         return maxLength
