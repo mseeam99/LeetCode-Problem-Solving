@@ -1,24 +1,41 @@
 class Solution:
     def characterReplacement(self, s: str, k: int) -> int:
-        hashMap = {}
+            
+        maxLength = 0
         leftPointer = 0
         rightPointer = 0
-        maxLength = 0
-        maxFrequency = 0
-        while rightPointer <= len(s)-1:
-            if s[rightPointer] not in hashMap:
-                hashMap[s[rightPointer]] = 1
-            else:
-                hashMap[s[rightPointer]] += 1
-            maxFrequency = max(maxFrequency, hashMap[s[rightPointer]])
-            while rightPointer - leftPointer + 1 - maxFrequency > k :
-                hashMap[s[leftPointer]] -= 1
-                if hashMap[s[leftPointer]] == 0:
-                    del hashMap[s[leftPointer]]
-                leftPointer += 1
-            maxLength = max(maxLength,rightPointer - leftPointer + 1)
-            rightPointer += 1
-        return maxLength
+        hashMapFreq = {}
 
+        while rightPointer <= len(s)-1:
+            if s[rightPointer] in hashMapFreq:
+                hashMapFreq[s[rightPointer]] += 1
+            else:
+                hashMapFreq[s[rightPointer]] = 1
+            max_frequency = max(hashMapFreq.values())
+            valid = (rightPointer-leftPointer+1 - max_frequency <= k)
+            if valid == False:
+                if leftPointer <= len(s)-1 and s[leftPointer] in hashMapFreq:
+                    hashMapFreq[s[leftPointer]]-=1
+                    leftPointer += 1
+
+            maxLength =  rightPointer-leftPointer+1
+            rightPointer += 1
+
+        return maxLength
+        
+
+             
+
+            
+
+
+
+      
+
+
+
+
+
+        return maxLength
 
 
