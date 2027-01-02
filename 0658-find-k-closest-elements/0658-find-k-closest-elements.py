@@ -26,8 +26,8 @@ class Solution:
                 if abs(x - arr[i]) < minDiff:
                     minDiff = abs(x - arr[i])
                     index = i
+        
         answer = []
-        print(index)
        
         if index == 0:
             for i in range(k):
@@ -41,14 +41,14 @@ class Solution:
             answer.sort()
             return answer
         
-        
         answer.append(arr[index])
 
         leftPointer = index-1
         rightPointer = index+1
         
-        while leftPointer >= 0 and rightPointer < len(arr) and len(answer) < k:
-            
+        while leftPointer >= 0 and rightPointer < len(arr):
+            if len(answer) >= k:
+                break
             leftDiff = abs(arr[leftPointer] - x)
             rightDiff = abs(arr[rightPointer] - x)
 
@@ -59,7 +59,9 @@ class Solution:
             else:
                 answer.append(arr[rightPointer])
                 rightPointer += 1
-                
+            
+            
+
         if len(answer) < k:
             if leftPointer < 0:
                 while len(answer) < k:
